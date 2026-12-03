@@ -36,4 +36,22 @@ LEFT JOIN co.stores   s ON s.store_id = o.store_id
 WHERE o.order_status = 'COMPLETE'
 ORDER BY oi.order_id, oi.line_item_id;
 
--- QUERY 2 - 
+-- QUERY 2 — Estoque por loja física (com localização)
+-- Objetivo: analisar o estoque e a distribuição geográfica das lojas.
+-- Relacionamento: INVENTORY com LEFT JOIN em STORES e PRODUCTS
+--                 (2 LEFT JOIN).
+-- Filtro: só lojas físicas (a loja Online não tem endereço físico).
+-- 1 linha = 1 produto em 1 loja.
+
+SELECT
+    s.store_name        AS loja,
+    s.latitude,
+    s.longitude,
+    p.product_name      AS produto,
+    p.unit_price        AS preco_tabela,
+    i.product_inventory AS estoque
+FROM co.inventory i
+LEFT JOIN co.stores   s ON s.store_id   = i.store_id
+LEFT JOIN co.products p ON p.product_id = i.product_id
+WHERE s.physical_address IS NOT NULL
+ORDER BY s.store_name, p.product_name;
