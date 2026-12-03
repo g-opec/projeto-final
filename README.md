@@ -11,6 +11,7 @@ Analisar as vendas e o estoque de uma loja de roupas com uma loja Online e 22 lo
 ## Base de dados
 
 | Tabela | O que guarda | Fato ou Dimensão? |
+| -- | -- | -- |
 | CO.CUSTOMERS | Informações cadastrais de clientes | DIMENSÃO |
 | CO.INVENTORY | Estoque de cada produto em cada loja | FATO |
 | CO.ORDERS | Pedidos: data, cliente, loja e status (COMPLETE, CANCELLED, REFUNDED) | FATO |
