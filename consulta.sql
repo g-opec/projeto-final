@@ -18,7 +18,7 @@ FROM co.products p
 LEFT JOIN co.order_items oi ON oi.product_id = p.product_id
 WHERE oi.order_id IS NULL;
 
---QUERY 1 - Vendas por produto e loja
+-- QUERY 1 - Vendas por produto e loja
 
 SELECT
     oi.order_id,
@@ -35,3 +35,5 @@ LEFT JOIN co.products p ON p.product_id = oi.product_id
 LEFT JOIN co.stores   s ON s.store_id = o.store_id
 WHERE o.order_status = 'COMPLETE'
 ORDER BY oi.order_id, oi.line_item_id;
+
+-- QUERY 2 - 
