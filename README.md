@@ -19,3 +19,19 @@ Analisar as vendas e o estoque de uma loja de roupas com uma loja Online e 22 lo
 | CO.PRODUCTS | Produtos e preço de tabela | DIMENSÃO |
 | CO.SHIPMENTS | Lógistica | FATO |
 | CO.STORES | Lojas: nome (cidade), endereço, latitude e longitude. A loja Online não tem endereço | DIMENSÃO |
+
+## Problemas a ser resolvido
+
+Uma rede de lojas de roupas vende pela internet (loja Online) e em 22 lojas físicas espalhadas pelo mundo. A diretoria quer entender quanto vende, o que vende, onde vende e se o estoque de cada loja combina com as vendas.
+
+## DESAFIO
+
+A diretoria precisa de duas informações:
+
+**Query 1 — Vendas por produto e loja**
+- Objetivo: analisar o valor vendido por produto, por loja e ao longo do tempo.
+- Relacionamento sugerido: ORDER_ITEMS com LEFT JOIN em ORDERS, PRODUCTS e STORES.
+
+**Query 2 — Estoque por loja física (com localização)**
+- Objetivo: analisar o estoque e a distribuição geográfica das lojas.
+- Relacionamento sugerido: INVENTORY com LEFT JOIN em STORES e PRODUCTS.
