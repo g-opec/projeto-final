@@ -35,3 +35,8 @@ A diretoria precisa de duas informações:
 **Query 2 — Estoque por loja física (com localização)**
 - Objetivo: analisar o estoque e a distribuição geográfica das lojas.
 - Relacionamento sugerido: INVENTORY com LEFT JOIN em STORES e PRODUCTS.
+
+
+
+
+
